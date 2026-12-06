@@ -81,8 +81,6 @@ The MLP uses three trainable fully connected layers, with ReLU activation functi
 - Analysing training and validation loss.
 - Evaluating model accuracy and generalisation.
 
-The experimental configurations are compared to identify a suitable MLP configuration.
-
 ### Exercise 2 – Convolutional Neural Network (CNN) Classifier
 
 The second exercise replaces the MLP architecture with a Convolutional Neural Network.
@@ -92,7 +90,7 @@ CNNs are designed to learn spatial features from images through convolutional op
 **Investigation includes:**
 
 - Implementing a CNN with three trainable layers.
-- Training and evaluating the CNN using the same dataset partitions.
+- Training and evaluating the CNN using the dataset partitions.
 - Analysing training and validation performance.
 - Comparing CNN performance against the MLP.
 - Investigating model parameter counts and feature learning.
@@ -111,14 +109,13 @@ Dropout is incorporated into an appropriate part of the CNN to investigate its e
 
 **2. Data Augmentation**
 
-Training images are transformed using suitable image transformations, such as small rotations or translations, to increase training-data variation.
+Training images are transformed using suitable image transformations, such as small rotations and translations, to increase training-data variation.
 
-The experiments compare:
+**3. Baseline and Regularisation Comparison**
 
-- Training accuracy.
-- Test accuracy.
-- The difference between training and test accuracy.
-- Training behaviour and generalisation.
+The `Exercise3_comparison.ipynb` notebook brings together the results of the dropout and data augmentation experiments and compares them against the original CNN V1 baseline model.
+
+This notebook focuses on analysing the impact of different regularisation techniques on model performance and generalisation. It uses the previously generated experimental results rather than training models again.
 
 ### Exercise 4 – Effect of Model Width and Depth
 
@@ -143,8 +140,6 @@ The investigation considers:
 - Number of trainable parameters.
 - Model complexity and potential overfitting.
 
-Results are presented using appropriate tables and visualisations.
-
 ---
 
 ## Technologies and Tools
@@ -164,7 +159,7 @@ Results are presented using appropriate tables and visualisations.
 
 ## Repository Structure
 
-The repository is organised into separate directories for each coursework exercise.
+The repository is organised into four main directories, with separate Jupyter Notebooks for each coursework exercise.
 
 ```text
 PUSL3123-AI-ML-Coursework/
@@ -173,152 +168,81 @@ PUSL3123-AI-ML-Coursework/
 │   └── Excercise1-MLP.ipynb
 │
 ├── Ex2_CNN/
-│   └── Exercise2-CNN.ipynb
+│   └── Exercise-2-CNN.ipynb
 │
 ├── Ex3_Regularisation/
-│   └── Exercise3-Regularisation.ipynb
+│   ├── Exercise3_augmentation.ipynb
+│   ├── Exercise3_comparison.ipynb
+│   └── Exercise3_dropout.ipynb
 │
 ├── Ex4_Model_Complexity/
-│   └── Exercise4-Model-Complexity.ipynb
+│   ├── depth.ipynb
+│   └── width.ipynb
 │
-├── requirements.txt
 ├── .gitignore
-└── README.md
-```
-
-*The directory and notebook names above represent the intended organisation. Adjust them to match the actual files in the repository.*
-
+├── README.md
+└── requirements.txt
 ---
+## Getting Started
 
-## Installation and Setup
+### Requirements
 
-### 1. Clone the Repository
+- Python 3.12
+- The packages listed in `requirements.txt` (PyTorch 2.15.0, torchvision 0.29.2, NumPy, pandas, Matplotlib, scikit-learn, Jupyter)
 
-```bash
-git clone <YOUR_REPOSITORY_URL>
-```
-
-### 2. Navigate to the Project Directory
+### Installation
 
 ```bash
+git clone https://github.com/nmedussuriya/PUSL3123-AI-ML-Coursework.git
 cd PUSL3123-AI-ML-Coursework
-```
 
-### 3. Create a Virtual Environment
-
-```bash
 python -m venv .venv
-```
-
-### 4. Activate the Virtual Environment
-
-**Windows:**
-
-```bash
+# Windows
 .venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
+# macOS / Linux
 source .venv/bin/activate
-```
 
-### 5. Install Dependencies
-
-```bash
 pip install -r requirements.txt
+
 ```
-
-### 6. Launch Jupyter Notebook
-
-```bash
-jupyter notebook
-```
-
-Open the required exercise notebook and execute the cells in order.
+The CIFAR-10 dataset is downloaded automatically by `torchvision` the first time each notebook is run.
 
 ---
 
-## Experimental Methodology
+## Reproducing the Results
 
-The experiments follow a structured approach to ensure meaningful comparisons.
+Open each notebook in Jupyter or VS Code, select the environment created above, and run **Restart Kernel → Run All**. Run the notebooks in this order:
 
-1. Prepare the CIFAR-10 dataset and establish training and validation partitions.
-2. Implement the required neural network architecture.
-3. Configure the loss function, optimiser, learning rate, batch size, and number of epochs.
-4. Train the model using the training dataset.
-5. Evaluate performance using the validation dataset.
-6. Record training and validation metrics.
-7. Compare experimental configurations using tables and visualisations.
-8. Select the appropriate model configuration based on validation performance.
-9. Perform final evaluation using the untouched CIFAR-10 test dataset.
+| Order | Notebook | Approx. CPU time |
+|---|---|---|
+| 1 | `Ex1_MLP/Excercise1-MLP.ipynb` | ~30 min |
+| 2 | `Ex2_CNN/Exercise-2-CNN.ipynb` | ~40 min |
+| 3 | `Ex3_Regularisation/Exercise3_dropout.ipynb` | ~1 hour |
+| 4 | `Ex3_Regularisation/Exercise3_augmentation.ipynb` | ~25 min |
+| 5 | `Ex3_Regularisation/Exercise3_comparison.ipynb` | a few seconds (no training) |
+| 6 | `Ex4_Model_Complexity/width.ipynb` | ~1 hour |
+| 7 | `Ex4_Model_Complexity/depth.ipynb` | ~1 hour |
 
-Where possible, training conditions and dataset partitions are kept consistent across experiments.
+All experiments use the same settings unless stated otherwise: a 45,000 / 5,000 training/validation split with seed 42, batch size 128, 15 epochs, and the checkpoint with the lowest validation loss. The official test set is used only for final evaluation.
 
----
+### Notes
 
-## Evaluation Metrics
-
-The following metrics are used to analyse model performance:
-
-| Metric | Purpose |
-|---|---|
-| Training Accuracy | Measures performance on training data |
-| Validation Accuracy | Measures performance on validation data |
-| Test Accuracy | Measures performance on unseen test data |
-| Training Loss | Measures training prediction error |
-| Validation Loss | Measures validation prediction error |
-| Test Loss | Measures prediction error on test data |
-| Trainable Parameters | Measures model parameter complexity |
-
-Training and validation loss curves are used to investigate learning behaviour and potential overfitting.
+- Results were produced on CPU with PyTorch 2.15.0. Small differences may occur on other hardware or library versions.
+- Model checkpoints (`.pth`) and the dataset are not stored in the repository (see `.gitignore`). They are created when the notebooks are run.
+- `Exercise3_comparison.ipynb` does not train any models. It uses the results recorded in the dropout and augmentation notebooks.
 
 ---
 
-## Reproducibility
+## Summary of Key Results
 
-To support reproducibility:
+| Model | Test accuracy (%) | Trainable parameters |
+|---|---|---|
+| MLP Version 5 | 52.17 | 402,250 |
+| CNN V1 (baseline) | 64.14 | 60,362 |
+| CNN + Dropout p = 0.3 | 64.58 | 60,362 |
+| CNN + Data augmentation | 61.79 | 60,362 |
 
-- Random seeds are configured where appropriate.
-- The same training and validation partitions are maintained across experiments.
-- Model configurations and hyperparameters are documented.
-- Experimental results are recorded in the relevant notebooks.
-- The original test dataset remains separate until final evaluation.
-
-Note that hardware, software versions, and stochastic training operations may cause small variations in experimental results.
-
----
-
-## Contributors
-
-This project was completed as part of the PUSL3123 AI and Machine Learning coursework.
-
-**Group Members:**
-
-- Add group member names and student IDs here.
-
-Individual contributions are documented in the experimental report.
-
----
-
-## Academic Information
-
-**Module:** PUSL3123 – Artificial Intelligence and Machine Learning
-
-**Assessment:** Assessment 1 – Set Exercises
-
-**Dataset:** CIFAR-10
-
-**Framework:** PyTorch
-
-**Submission:** Experimental Report (PDF) and Source Code (Jupyter Notebooks)
-
----
-
-## Acknowledgements
-
-- CIFAR-10 dataset and its original creators.
-- PyTorch and Torchvision documentation.
-- Course materials and academic guidance provided during the AI and Machine Learning module.
-
+| Exercise 4 model | Validation accuracy (%) | Trainable parameters |
+|---|---|---|
+| Width: Large (64–128) | 68.64 | 157,578 |
+| Depth: Medium (3 layers) | 64.86 | 113,738 |
