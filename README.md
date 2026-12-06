@@ -2,11 +2,11 @@
 
 ## CIFAR-10 Image Classification Using Deep Learning
 
-This repository contains the implementation and experimental investigations conducted for the **PUSL3123 – Artificial Intelligence and Machine Learning** coursework.
+This repository contains the implementation and experimental investigation conducted for the **PUSL3123 – Artificial Intelligence and Machine Learning** coursework.
 
 The project explores how different neural network architectures, optimisation strategies, regularisation techniques, and model complexity affect image classification performance using the CIFAR-10 dataset.
 
-The coursework is implemented using **Python and PyTorch**, with separate Jupyter Notebooks organised according to each assessment exercise.
+The coursework is implemented using **Python and PyTorch**, with separate Jupyter Notebooks for each exercise.
 
 ---
 
@@ -55,10 +55,10 @@ The dataset contains:
 
 The original 50,000 training images are divided into:
 
-- **Training set:** 45,000 images
-- **Validation set:** 5,000 images
+- Training set: 45,000 images
+- Validation set: 5,000 images
 
-The original 10,000-image test partition is kept separate from the training and validation datasets and is used for final model evaluation.
+The original 10,000-image test partition is kept separate and is not used during training, hyperparameter tuning, or model selection.
 
 This ensures that the final test evaluation measures the model's performance on previously unseen data.
 
