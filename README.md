@@ -182,3 +182,67 @@ PUSL3123-AI-ML-Coursework/
 ├── .gitignore
 ├── README.md
 └── requirements.txt
+---
+## Getting Started
+
+### Requirements
+
+- Python 3.12
+- The packages listed in `requirements.txt` (PyTorch 2.15.0, torchvision 0.29.2, NumPy, pandas, Matplotlib, scikit-learn, Jupyter)
+
+### Installation
+
+```bash
+git clone https://github.com/nmedussuriya/PUSL3123-AI-ML-Coursework.git
+cd PUSL3123-AI-ML-Coursework
+
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+
+```
+The CIFAR-10 dataset is downloaded automatically by `torchvision` the first time each notebook is run.
+
+---
+
+## Reproducing the Results
+
+Open each notebook in Jupyter or VS Code, select the environment created above, and run **Restart Kernel → Run All**. Run the notebooks in this order:
+
+| Order | Notebook | Approx. CPU time |
+|---|---|---|
+| 1 | `Ex1_MLP/Excercise1-MLP.ipynb` | ~30 min |
+| 2 | `Ex2_CNN/Exercise-2-CNN.ipynb` | ~40 min |
+| 3 | `Ex3_Regularisation/Exercise3_dropout.ipynb` | ~1 hour |
+| 4 | `Ex3_Regularisation/Exercise3_augmentation.ipynb` | ~25 min |
+| 5 | `Ex3_Regularisation/Exercise3_comparison.ipynb` | a few seconds (no training) |
+| 6 | `Ex4_Model_Complexity/width.ipynb` | ~1 hour |
+| 7 | `Ex4_Model_Complexity/depth.ipynb` | ~1 hour |
+
+All experiments use the same settings unless stated otherwise: a 45,000 / 5,000 training/validation split with seed 42, batch size 128, 15 epochs, and the checkpoint with the lowest validation loss. The official test set is used only for final evaluation.
+
+### Notes
+
+- Results were produced on CPU with PyTorch 2.15.0. Small differences may occur on other hardware or library versions.
+- Model checkpoints (`.pth`) and the dataset are not stored in the repository (see `.gitignore`). They are created when the notebooks are run.
+- `Exercise3_comparison.ipynb` does not train any models. It uses the results recorded in the dropout and augmentation notebooks.
+
+---
+
+## Summary of Key Results
+
+| Model | Test accuracy (%) | Trainable parameters |
+|---|---|---|
+| MLP Version 5 | 52.17 | 402,250 |
+| CNN V1 (baseline) | 64.14 | 60,362 |
+| CNN + Dropout p = 0.3 | 64.58 | 60,362 |
+| CNN + Data augmentation | 61.79 | 60,362 |
+
+| Exercise 4 model | Validation accuracy (%) | Trainable parameters |
+|---|---|---|
+| Width: Large (64–128) | 68.64 | 157,578 |
+| Depth: Medium (3 layers) | 64.86 | 113,738 |
